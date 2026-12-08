@@ -70,7 +70,8 @@
   .mouse-stage { position: relative; display: grid; place-items: center; }
   .mouse { width: min(220px, 60vw); filter: drop-shadow(0 30px 50px rgba(0,0,0,.5)); }
   .mouse .rb { animation: stuck 3.2s ease-in-out infinite; transform-origin: center; }
-  .mouse .glow { animation: glow 3.2s ease-in-out infinite; }
+  .hero .wrap > * { min-width: 0; }
+  .mouse-stage::before { content: ""; position: absolute; width: 260px; height: 260px; top: -30px; left: 50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(244,63,94,.45), transparent); filter: blur(20px); animation: glow 3.2s ease-in-out infinite; pointer-events: none; }
   .toast { position: absolute; right: -8px; bottom: 6px; width: 250px; background: rgba(30,34,46,.92); border: 1px solid #2d3346; border-radius: 12px; padding: 12px 14px; font-size: 13px; box-shadow: 0 16px 40px rgba(0,0,0,.5); backdrop-filter: blur(8px); animation: toast 3.2s ease-in-out infinite; }
   .toast .t { font-weight: 700; display: flex; gap: 8px; align-items: center; }
   .toast .t i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -98,7 +99,7 @@
   .v { border-radius: 20px; padding: 30px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--card), var(--bg2)); }
   .v .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
   .v.pad .tag { background: rgba(244,63,94,.14); color: var(--accent2); }
-  .v.mouse .tag { background: rgba(52,211,153,.12); color: var(--ok); }
+  .v.ms .tag { background: rgba(52,211,153,.12); color: var(--ok); }
   .v h3 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.02em; }
   .v ul { margin: 0; padding-left: 18px; color: var(--muted); }
   .v li { margin: 4px 0; }
@@ -177,7 +178,6 @@
           <linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a3040"/><stop offset="1" stop-color="#161a24"/></linearGradient>
           <radialGradient id="g" cx=".75" cy=".2" r=".5"><stop offset="0" stop-color="#f43f5e" stop-opacity=".7"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect class="glow" x="-40" y="-40" width="280" height="260" fill="url(#g)"/>
         <rect x="20" y="10" width="160" height="280" rx="80" fill="url(#body)" stroke="#3a4156" stroke-width="2"/>
         <path d="M100 12 A78 78 0 0 0 22 90 L22 118 L98 118 Z" fill="#2b3142"/>
         <path class="rb" d="M102 12 A78 78 0 0 1 178 90 L178 118 L102 118 Z" fill="#2b3142"/>
@@ -222,7 +222,7 @@
           <li>설정 → 터치패드 끄고 다시 확인</li>
         </ul>
       </div>
-      <div class="v mouse">
+      <div class="v ms">
         <span class="tag">알림이 안 뜬다면</span>
         <h3>무선 마우스 쪽입니다</h3>
         <ul>
